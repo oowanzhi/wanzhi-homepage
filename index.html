@@ -7,127 +7,180 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --blue-900: #0a1628;
-      --blue-800: #0f2240;
-      --blue-700: #142d54;
-      --blue-600: #1a3a6e;
-      --blue-500: #2563eb;
+      --blue-400: #60a5fa;
+      --blue-300: #93c5fd;
+      --blue-200: #bfdbfe;
       --blue-100: #dbeafe;
       --blue-50: #eff6ff;
+      --blue-10: #f8fbff;
       --white: #ffffff;
+      --gray-50: #f8fafc;
       --gray-100: #f1f5f9;
       --gray-200: #e2e8f0;
       --gray-400: #94a3b8;
+      --gray-500: #64748b;
       --gray-600: #475569;
       --gray-800: #1e293b;
-      --radius: 8px;
+      --radius: 12px;
     }
     html { font-size: 16px; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      background: var(--gray-100);
-      color: var(--gray-800);
-      line-height: 1.6;
+      background: var(--blue-10);
+      color: var(--gray-600);
+      line-height: 1.7;
+      min-height: 100vh;
     }
     .hero {
-      background: linear-gradient(135deg, var(--blue-900) 0%, var(--blue-700) 100%);
-      color: var(--white);
+      background: linear-gradient(135deg, var(--blue-50) 0%, var(--white) 100%);
       padding: 3rem 1.5rem 2.5rem;
       text-align: center;
+      border-bottom: 1px solid var(--blue-100);
     }
-    .hero-inner { max-width: 680px; margin: 0 auto; }
+    .hero-inner { max-width: 100%; }
     .avatar {
       width: 100px; height: 100px; border-radius: 50%;
-      background: var(--blue-500);
       display: inline-flex; align-items: center; justify-content: center;
-      font-size: 2.4rem; font-weight: 700; margin-bottom: 1rem;
-      border: 3px solid rgba(255,255,255,.3); user-select: none;
+      overflow: hidden;
+      margin-bottom: 1rem;
+      border: 3px solid var(--white);
+      box-shadow: 0 2px 10px rgba(59, 130, 246, 0.15);
     }
-    .hero h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: .35rem; }
-    .hero .subtitle { font-size: 1rem; color: var(--blue-100); margin-bottom: 1.25rem; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .hero h1 { font-size: 1.75rem; font-weight: 700; color: var(--gray-800); margin-bottom: .35rem; }
+    .hero .subtitle { font-size: 1rem; color: var(--gray-500); margin-bottom: 1.25rem; }
     .tags { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
     .tag {
-      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18);
-      border-radius: 999px; padding: .25rem .75rem; font-size: .8rem; color: var(--blue-100);
+      background: var(--blue-50);
+      border: 1px solid var(--blue-100);
+      border-radius: 999px;
+      padding: .25rem .8rem;
+      font-size: .8rem;
+      color: var(--blue-400);
     }
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+    .container { max-width: 100%; padding: 0 2rem; }
     .grid {
       display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
       margin-top: 1.5rem; margin-bottom: 2rem;
     }
     .card {
-      background: var(--white); border-radius: var(--radius);
-      box-shadow: 0 1px 3px rgba(0,0,0,.1); padding: 1.5rem;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: 0 1px 4px rgba(59, 130, 246, 0.06);
+      padding: 1.5rem;
+      border: 1px solid var(--blue-100);
     }
     .card h2 {
-      font-size: 1.1rem; font-weight: 600; color: var(--blue-800);
-      margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--blue-400);
+      margin-bottom: 1rem;
+      display: flex; align-items: center; gap: .5rem;
     }
     .profile-section { margin-bottom: 1rem; }
-    .profile-label { font-size: .78rem; color: var(--gray-400); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .15rem; }
-    .profile-value { font-size: .95rem; color: var(--gray-800); }
-    .profile-divider { border: none; border-top: 1px solid var(--gray-200); margin: 1rem 0; }
+    .profile-label {
+      font-size: .75rem;
+      color: var(--blue-300);
+      letter-spacing: .06em;
+      margin-bottom: .15rem;
+    }
+    .profile-value { font-size: .93rem; color: var(--gray-600); line-height: 1.6; }
+    .profile-divider { border: none; border-top: 1px solid var(--blue-100); margin: .9rem 0; }
     .faq-item { margin-bottom: 1rem; }
-    .faq-q { font-weight: 600; font-size: .92rem; color: var(--blue-700); margin-bottom: .2rem; }
-    .faq-a { font-size: .88rem; color: var(--gray-600); }
+    .faq-q { font-weight: 600; font-size: .9rem; color: var(--blue-400); margin-bottom: .2rem; }
+    .faq-a { font-size: .88rem; color: var(--gray-500); line-height: 1.6; }
     .contact-links { display: flex; flex-direction: column; gap: .6rem; }
     .contact-link {
       display: flex; align-items: center; gap: .6rem;
-      text-decoration: none; color: var(--gray-600); font-size: .9rem; transition: color .15s;
+      text-decoration: none; color: var(--gray-500); font-size: .9rem; transition: color .15s;
     }
-    .contact-link:hover { color: var(--blue-500); }
+    .contact-link:hover { color: var(--blue-400); }
     .contact-icon {
-      width: 32px; height: 32px; border-radius: 6px; background: var(--blue-50);
-      display: flex; align-items: center; justify-content: center; font-size: .95rem; flex-shrink: 0;
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--blue-50);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .95rem; flex-shrink: 0;
     }
     .chat-full { margin-bottom: 3rem; }
     .chat-card { padding: 0; overflow: hidden; }
     .chat-header {
-      background: var(--blue-800); color: var(--white);
-      padding: 1rem 1.5rem; display: flex; align-items: center; gap: .75rem;
+      background: var(--white);
+      padding: 1rem 1.5rem;
+      display: flex; align-items: center; gap: .75rem;
+      border-bottom: 1px solid var(--blue-100);
     }
     .chat-avatar {
-      width: 36px; height: 36px; border-radius: 50%; background: var(--blue-500);
+      width: 36px; height: 36px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      font-size: 1rem; font-weight: 700; flex-shrink: 0;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--blue-100);
     }
-    .chat-header-info h3 { font-size: .95rem; font-weight: 600; }
-    .chat-header-info span { font-size: .78rem; color: var(--blue-100); }
+    .chat-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .chat-header-info h3 { font-size: .95rem; font-weight: 600; color: var(--gray-800); }
+    .chat-header-info span { font-size: .78rem; color: var(--gray-400); }
     .chat-body {
       height: 420px; overflow-y: auto; padding: 1.25rem 1.5rem;
-      background: var(--white); display: flex; flex-direction: column; gap: .85rem;
+      background: var(--gray-50);
+      display: flex; flex-direction: column; gap: .85rem;
     }
-    .msg { max-width: 80%; padding: .65rem 1rem; border-radius: var(--radius); font-size: .9rem; line-height: 1.55; }
+    .msg { max-width: 80%; padding: .7rem 1rem; border-radius: 14px; font-size: .9rem; line-height: 1.55; }
     .msg.bot {
-      background: var(--blue-50); color: var(--gray-800);
-      align-self: flex-start; border: 1px solid var(--blue-100);
+      background: var(--white);
+      color: var(--gray-600);
+      align-self: flex-start;
+      border: 1px solid var(--blue-100);
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.04);
     }
-    .msg.user { background: var(--blue-500); color: var(--white); align-self: flex-end; }
+    .msg.user {
+      background: var(--blue-400);
+      color: var(--white);
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
     .chat-input-area {
-      border-top: 1px solid var(--gray-200); padding: 1rem 1.5rem;
-      display: flex; gap: .6rem; background: var(--gray-100);
+      border-top: 1px solid var(--blue-100);
+      padding: 1rem 1.5rem;
+      display: flex; gap: .6rem;
+      background: var(--white);
     }
     .chat-input-area input {
-      flex: 1; padding: .6rem 1rem; border: 1px solid var(--gray-200);
-      border-radius: var(--radius); font-size: .9rem; outline: none;
-      background: var(--white); transition: border-color .15s;
+      flex: 1; padding: .65rem 1rem;
+      border: 1px solid var(--blue-100);
+      border-radius: 999px;
+      font-size: .9rem; outline: none;
+      background: var(--gray-50);
+      transition: border-color .15s, box-shadow .15s;
     }
-    .chat-input-area input:focus { border-color: var(--blue-500); }
+    .chat-input-area input:focus {
+      border-color: var(--blue-300);
+      box-shadow: 0 0 0 3px var(--blue-100);
+    }
     .chat-input-area button {
-      padding: .6rem 1.25rem; background: var(--blue-500); color: var(--white);
-      border: none; border-radius: var(--radius); font-size: .9rem;
-      font-weight: 600; cursor: pointer; transition: background .15s; white-space: nowrap;
+      padding: .6rem 1.25rem;
+      background: var(--blue-400);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s, transform .1s;
+      white-space: nowrap;
     }
-    .chat-input-area button:hover { background: var(--blue-600); }
-    footer { text-align: center; padding: 1.5rem; font-size: .8rem; color: var(--gray-400); }
+    .chat-input-area button:hover { background: var(--blue-300); }
+    .chat-input-area button:active { transform: scale(.96); }
+    footer { text-align: center; padding: 1.5rem; font-size: .8rem; color: var(--blue-200); }
     @media (max-width: 768px) {
+      .container { padding: 0 1rem; }
       .grid { grid-template-columns: 1fr; }
       .hero { padding: 2rem 1rem 2rem; }
       .hero h1 { font-size: 1.4rem; }
       .chat-body { height: 320px; }
       .msg { max-width: 90%; }
     }
-  </style>
+</style>
 </head>
 <body>
 <header class="hero">
