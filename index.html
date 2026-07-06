@@ -1,0 +1,285 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>李挽枝 — AI产品经理</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue-900: #0a1628;
+      --blue-800: #0f2240;
+      --blue-700: #142d54;
+      --blue-600: #1a3a6e;
+      --blue-500: #2563eb;
+      --blue-100: #dbeafe;
+      --blue-50: #eff6ff;
+      --white: #ffffff;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-400: #94a3b8;
+      --gray-600: #475569;
+      --gray-800: #1e293b;
+      --radius: 8px;
+    }
+    html { font-size: 16px; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--gray-100);
+      color: var(--gray-800);
+      line-height: 1.6;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--blue-900) 0%, var(--blue-700) 100%);
+      color: var(--white);
+      padding: 3rem 1.5rem 2.5rem;
+      text-align: center;
+    }
+    .hero-inner { max-width: 680px; margin: 0 auto; }
+    .avatar {
+      width: 100px; height: 100px; border-radius: 50%;
+      background: var(--blue-500);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 2.4rem; font-weight: 700; margin-bottom: 1rem;
+      border: 3px solid rgba(255,255,255,.3); user-select: none;
+    }
+    .hero h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: .35rem; }
+    .hero .subtitle { font-size: 1rem; color: var(--blue-100); margin-bottom: 1.25rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+    .tag {
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18);
+      border-radius: 999px; padding: .25rem .75rem; font-size: .8rem; color: var(--blue-100);
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+    .grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+      margin-top: 1.5rem; margin-bottom: 2rem;
+    }
+    .card {
+      background: var(--white); border-radius: var(--radius);
+      box-shadow: 0 1px 3px rgba(0,0,0,.1); padding: 1.5rem;
+    }
+    .card h2 {
+      font-size: 1.1rem; font-weight: 600; color: var(--blue-800);
+      margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem;
+    }
+    .profile-section { margin-bottom: 1rem; }
+    .profile-label { font-size: .78rem; color: var(--gray-400); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .15rem; }
+    .profile-value { font-size: .95rem; color: var(--gray-800); }
+    .profile-divider { border: none; border-top: 1px solid var(--gray-200); margin: 1rem 0; }
+    .faq-item { margin-bottom: 1rem; }
+    .faq-q { font-weight: 600; font-size: .92rem; color: var(--blue-700); margin-bottom: .2rem; }
+    .faq-a { font-size: .88rem; color: var(--gray-600); }
+    .contact-links { display: flex; flex-direction: column; gap: .6rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: .6rem;
+      text-decoration: none; color: var(--gray-600); font-size: .9rem; transition: color .15s;
+    }
+    .contact-link:hover { color: var(--blue-500); }
+    .contact-icon {
+      width: 32px; height: 32px; border-radius: 6px; background: var(--blue-50);
+      display: flex; align-items: center; justify-content: center; font-size: .95rem; flex-shrink: 0;
+    }
+    .chat-full { margin-bottom: 3rem; }
+    .chat-card { padding: 0; overflow: hidden; }
+    .chat-header {
+      background: var(--blue-800); color: var(--white);
+      padding: 1rem 1.5rem; display: flex; align-items: center; gap: .75rem;
+    }
+    .chat-avatar {
+      width: 36px; height: 36px; border-radius: 50%; background: var(--blue-500);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; font-weight: 700; flex-shrink: 0;
+    }
+    .chat-header-info h3 { font-size: .95rem; font-weight: 600; }
+    .chat-header-info span { font-size: .78rem; color: var(--blue-100); }
+    .chat-body {
+      height: 420px; overflow-y: auto; padding: 1.25rem 1.5rem;
+      background: var(--white); display: flex; flex-direction: column; gap: .85rem;
+    }
+    .msg { max-width: 80%; padding: .65rem 1rem; border-radius: var(--radius); font-size: .9rem; line-height: 1.55; }
+    .msg.bot {
+      background: var(--blue-50); color: var(--gray-800);
+      align-self: flex-start; border: 1px solid var(--blue-100);
+    }
+    .msg.user { background: var(--blue-500); color: var(--white); align-self: flex-end; }
+    .chat-input-area {
+      border-top: 1px solid var(--gray-200); padding: 1rem 1.5rem;
+      display: flex; gap: .6rem; background: var(--gray-100);
+    }
+    .chat-input-area input {
+      flex: 1; padding: .6rem 1rem; border: 1px solid var(--gray-200);
+      border-radius: var(--radius); font-size: .9rem; outline: none;
+      background: var(--white); transition: border-color .15s;
+    }
+    .chat-input-area input:focus { border-color: var(--blue-500); }
+    .chat-input-area button {
+      padding: .6rem 1.25rem; background: var(--blue-500); color: var(--white);
+      border: none; border-radius: var(--radius); font-size: .9rem;
+      font-weight: 600; cursor: pointer; transition: background .15s; white-space: nowrap;
+    }
+    .chat-input-area button:hover { background: var(--blue-600); }
+    footer { text-align: center; padding: 1.5rem; font-size: .8rem; color: var(--gray-400); }
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding: 2rem 1rem 2rem; }
+      .hero h1 { font-size: 1.4rem; }
+      .chat-body { height: 320px; }
+      .msg { max-width: 90%; }
+    }
+  </style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <img class="avatar" src="assets/avatar.jpg" alt="李挽枝" />
+    <h1>李挽枝</h1>
+    <p class="subtitle">正在从 0 到 1 学习用 AI 做产品的 AI 产品经理</p>
+    <div class="tags">
+      <span class="tag">AI 应用</span>
+      <span class="tag">健身</span>
+      <span class="tag">游泳</span>
+      <span class="tag">美食</span>
+      <span class="tag">完美主义</span>
+      <span class="tag">计划控</span>
+    </div>
+  </div>
+</header>
+<div class="container">
+  <div class="grid">
+    <div class="card">
+      <h2>👤 关于我</h2>
+      <div class="profile-section">
+        <div class="profile-label">当前状态</div>
+        <div class="profile-value">刚毕业，正在转行 AI 产品经理，边学边做产品。</div>
+      </div>
+      <hr class="profile-divider" />
+      <div class="profile-section">
+        <div class="profile-label">主要在做</div>
+        <div class="profile-value">学习 AI 产品方法论，动手搭出自己的产品案例，写进简历。</div>
+      </div>
+      <hr class="profile-divider" />
+      <div class="profile-section">
+        <div class="profile-label">兴趣</div>
+        <div class="profile-value">AI 应用 · 健身 · 游泳 · 美食</div>
+      </div>
+      <hr class="profile-divider" />
+      <div class="profile-section">
+        <div class="profile-label">特点</div>
+        <div class="profile-value">完美主义、有计划性、喜欢挑战、持续关注新兴 AI 技术。</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>💡 常见问题</h2>
+      <div class="faq-item">
+        <div class="faq-q">Q：你现在在做什么？</div>
+        <div class="faq-a">正在系统学习 AI 产品经理的工作方法，同时通过亲手做产品积累实战经验。第一个项目就是我的个人主页。</div>
+      </div>
+      <hr class="profile-divider" />
+      <div class="faq-item">
+        <div class="faq-q">Q：你有哪些作品？</div>
+        <div class="faq-a">目前第一个作品就是这个个人主页。后续会陆续把做的 AI 应用产品整理出来。</div>
+      </div>
+      <hr class="profile-divider" />
+      <div class="faq-item">
+        <div class="faq-q">Q：怎么联系你？</div>
+        <div class="faq-a">可以通过下方的联系方式找到我，或者直接用右侧的数字分身聊聊天～</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>📬 联系方式</h2>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:3291522084@qq.com">
+          <span class="contact-icon">✉️</span>
+          <span>3291522084@qq.com</span>
+        </a>
+        <a class="contact-link" href="#">
+          <span class="contact-icon">🔗</span>
+          <span>LinkedIn</span>
+        </a>
+        <a class="contact-link" href="#">
+          <span class="contact-icon">💬</span>
+          <span>微信</span>
+        </a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>🎯 关注的方向</h2>
+      <div class="profile-section">
+        <div class="profile-value" style="display:flex;flex-wrap:wrap;gap:.4rem;">
+          <span class="tag" style="background:var(--blue-50);color:var(--blue-700);border-color:var(--blue-100);">内容表达</span>
+          <span class="tag" style="background:var(--blue-50);color:var(--blue-700);border-color:var(--blue-100);">AI 应用</span>
+          <span class="tag" style="background:var(--blue-50);color:var(--blue-700);border-color:var(--blue-100);">知识整理</span>
+          <span class="tag" style="background:var(--blue-50);color:var(--blue-700);border-color:var(--blue-100);">行业知识</span>
+          <span class="tag" style="background:var(--blue-50);color:var(--blue-700);border-color:var(--blue-100);">AI 趋势</span>
+          <span class="tag" style="background:var(--blue-50);color:var(--blue-700);border-color:var(--blue-100);">产品思维</span>
+          <span class="tag" style="background:var(--blue-50);color:var(--blue-700);border-color:var(--blue-100);">产品经理</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chat-full">
+    <div class="card chat-card">
+      <div class="chat-header">
+        <img class="chat-avatar" src="assets/avatar.jpg" alt="李" />
+        <div class="chat-header-info">
+          <h3>数字分身 · 挽枝</h3>
+          <span>在线 · 聊聊关于我的事</span>
+        </div>
+      </div>
+      <div class="chat-body" id="chatBody">
+        <div class="msg bot">你好呀！我是李挽枝的数字分身 🤖<br/>你可以问我关于她的职业、兴趣、正在做的事情，或者直接了解她的联系方式～</div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="输入你的问题…" autocomplete="off" />
+        <button id="sendBtn">发送</button>
+      </div>
+    </div>
+  </div>
+</div>
+<footer>© 2026 李挽枝 · Built with AI</footer>
+<script>
+  const chatBody = document.getElementById("chatBody");
+  const chatInput = document.getElementById("chatInput");
+  const sendBtn = document.getElementById("sendBtn");
+  const knowledge = {
+    "你在做什么": "我现在正在学习 AI 产品经理的知识体系，同时动手做产品。第一个作品就是我的个人主页！",
+    "最近在忙什么": "最近在系统学习 AI PM 的方法论，边学边做，目标是攒出几个拿得出手的产品案例。",
+    "有什么作品": "目前第一个作品就是正在搭建的这个个人主页。后续会陆续做出更多 AI 相关产品。",
+    "怎么联系你": "你可以发邮件到 3291522084@qq.com，或者通过 LinkedIn、微信找我～",
+    "联系方式": "你可以发邮件到 3291522084@qq.com，或者通过 LinkedIn、微信找我～",
+    "你是谁": "我是李挽枝的数字分身，可以帮你了解她的背景、兴趣和正在做的事情。",
+    "她是谁": "挽枝是一个刚毕业的准 AI 产品经理，对 AI 应用充满热情，性格有点完美主义，但做事很有计划性。",
+    "兴趣": "挽枝的兴趣包括 AI 应用、健身、游泳和美食。她喜欢挑战新事物，也关注所有新兴的 AI 技术。",
+    "特点": "挽枝比较完美主义，有计划性，喜欢接受挑战，而且对 AI 新技术非常敏感，总是在第一时间去尝试。",
+    "职业": "挽枝的目标职业是 AI 产品经理，正在从学习方法论到动手实践全链路学习。",
+    "产品": "挽枝认为做产品最重要的就是用 AI 把真正有价值的东西做出来。她正在用自己的个人主页做第一步。",
+    "你好": "你好呀！想了解挽枝的什么呢？可以问我关于她的职业、作品、兴趣或者联系方式～",
+    "hello": "你好呀！想了解挽枝的什么呢？可以问我关于她的职业、作品、兴趣或者联系方式～",
+  };
+  function addMessage(text, role) {
+    const div = document.createElement("div");
+    div.className = "msg " + role;
+    div.textContent = text;
+    chatBody.appendChild(div);
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+  function getReply(input) {
+    const q = input.toLowerCase().trim();
+    for (const [key, val] of Object.entries(knowledge)) {
+      if (q.includes(key.toLowerCase())) return val;
+    }
+    return "这个问题我还在学习中 😅 你可以试试问我关于挽枝的职业、作品、兴趣或联系方式哦。";
+  }
+  function handleSend() {
+    const text = chatInput.value.trim();
+    if (!text) return;
+    addMessage(text, "user");
+    chatInput.value = "";
+    setTimeout(() => addMessage(getReply(text), "bot"), 400);
+  }
+  sendBtn.addEventListener("click", handleSend);
+  chatInput.addEventListener("keydown", function(e) { if (e.key === "Enter") handleSend(); });
+</script>
+</body>
+</html>
